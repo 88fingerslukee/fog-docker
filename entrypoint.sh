@@ -1226,8 +1226,11 @@ enableFOGServices() {
     # 1.6-only workers are listed too; supervisorctl fails harmlessly if absent.
     for svc in \
         fog-image-replicator \
+        fog-sync-replicator \
         fog-image-size \
+        fog-image-verify \
         fog-multicast-manager \
+        fog-network-services \
         fog-ping-hosts \
         fog-snapin-hash \
         fog-snapin-replicator \
@@ -1259,9 +1262,14 @@ configureSupervisor() {
         sed -i '/\[program:unfsd\]/,/^$/d' "$supervisor_config"
     fi
 
-    # Drop FOG 1.6-only workers when their packages are not in this image (1.5 builds).
+    # Drop supervisor stanzas when the matching package dir is not in this image.
     local optional_svc
     for optional_svc in \
+        "fog-image-replicator:FOGImageReplicator" \
+        "fog-snapin-replicator:FOGSnapinReplicator" \
+        "fog-sync-replicator:FOGSyncReplicator" \
+        "fog-image-verify:FOGImageVerify" \
+        "fog-network-services:FOGNetworkServices" \
         "fog-agent-release-sync:FOGAgentReleaseSync" \
         "fog-file-deleter:FOGFileDeleter" \
         "fog-plugin-runner:FOGPluginRunner" \

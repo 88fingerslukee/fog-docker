@@ -345,12 +345,20 @@ RUN set -eu; \
         exit 1; \
     fi && \
     cp -r "${FOG_SRC}/packages/service/"* /opt/fog/service/ && \
-    for svc in FOGMulticastManager FOGImageReplicator FOGTaskScheduler; do \
+    for svc in FOGMulticastManager FOGTaskScheduler; do \
         if [ ! -d "/opt/fog/service/${svc}" ]; then \
             echo "ERROR: required FOG service missing after copy: ${svc}"; \
             exit 1; \
         fi; \
     done && \
+    if [ -d /opt/fog/service/FOGImageReplicator ]; then \
+        echo "✓ replication service: FOGImageReplicator (FOG ≤1.6)"; \
+    elif [ -d /opt/fog/service/FOGSyncReplicator ]; then \
+        echo "✓ replication service: FOGSyncReplicator (FOG ≥1.7)"; \
+    else \
+        echo "ERROR: no replication service (FOGImageReplicator or FOGSyncReplicator)"; \
+        exit 1; \
+    fi && \
     # Bake layout for runtime (prefer this over re-guessing from a single filename).
     if [ -f /var/www/html/fog/src/Base/System.php ] && [ -d /var/www/html/fog/commons ]; then \
         echo "1.6" > /opt/fog/config/fog-layout; \

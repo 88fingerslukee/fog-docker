@@ -162,6 +162,48 @@ stderr_logfile_maxbytes=10MB
 stderr_logfile_backups=5
 environment=TZ="{{TZ}}"
 
+[program:fog-sync-replicator]
+command=/bin/bash -c 'cd /opt/fog/service/FOGSyncReplicator && php FOGSyncReplicator'
+user=www-data
+autostart=false
+autorestart=true
+priority=400
+stdout_logfile=/opt/fog/log/fogsyncreplicator.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=5
+stderr_logfile=/opt/fog/log/fogsyncreplicator_error.log
+stderr_logfile_maxbytes=10MB
+stderr_logfile_backups=5
+environment=TZ="{{TZ}}"
+
+[program:fog-image-verify]
+command=/bin/bash -c 'cd /opt/fog/service/FOGImageVerify && php FOGImageVerify'
+user=www-data
+autostart=false
+autorestart=true
+priority=400
+stdout_logfile=/opt/fog/log/fogimageverify.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=5
+stderr_logfile=/opt/fog/log/fogimageverify_error.log
+stderr_logfile_maxbytes=10MB
+stderr_logfile_backups=5
+environment=TZ="{{TZ}}"
+
+[program:fog-network-services]
+command=/bin/bash -c 'cd /opt/fog/service/FOGNetworkServices && php FOGNetworkServices'
+user=root
+autostart=false
+autorestart=true
+priority=400
+stdout_logfile=/opt/fog/log/fognetworkservices.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=5
+stderr_logfile=/opt/fog/log/fognetworkservices_error.log
+stderr_logfile_maxbytes=10MB
+stderr_logfile_backups=5
+environment=TZ="{{TZ}}"
+
 [program:fog-multicast-manager]
 command=/bin/bash -c 'cd /opt/fog/service/FOGMulticastManager && php FOGMulticastManager'
 user=www-data
